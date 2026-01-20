@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.payevo.SkallExpo'
+    namespace 'com.appskallexpo.br'
     defaultConfig {
-        applicationId 'com.payevo.SkallExpo'
+        applicationId 'com.appskallexpo.br'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -155,6 +155,13 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+
+    implementation(name: 'e1-V02.16.00-release', ext: 'aar')
+    implementation(name: 'darumamobile', ext: 'aar')
+    implementation(name: 'satelgin-8.0.1-release', ext: 'aar')
+    implementation(name: 'minipdvm8', ext: 'aar')
+
+    implementation("androidx.startup:startup-runtime:1.1.0")
 
     def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";
     def isWebpEnabled = (findProperty('expo.webp.enabled') ?: "") == "true";

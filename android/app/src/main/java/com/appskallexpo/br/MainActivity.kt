@@ -1,4 +1,4 @@
-package com.payevo.SkallExpo
+package com.appskallexpo.br
 
 import android.os.Build
 import android.os.Bundle

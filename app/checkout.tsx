@@ -1,26 +1,28 @@
 // app/checkout.tsx
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { View, Text, Pressable, Alert, ActivityIndicator } from "react-native";
+import { useRouter, useLocalSearchParams } from "expo-router";
 import Ionicons from "react-native-vector-icons/Ionicons"; // RN puro; em Expo: '@expo/vector-icons/Ionicons'
 
 type PaymentMethod = "credit" | "debit" | "pix";
 
-export default function Checkout({
-  route,
-  navigation,
-}: {
-  route: any;
-  navigation: any;
-}) {
+export default function Checkout() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
   const [timeLeft, setTimeLeft] = useState(120); // 2 minutos em segundos
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const { amount } = route.params || {};
+  // Valor aleatório entre 10 e 500 quando params não estiver disponível
+  const randomAmount = useMemo(() => {
+    return (Math.random() * 490 + 10).toFixed(2);
+  }, []);
+
+  const { amount } = params || { amount: randomAmount };
   const parsedAmount = useMemo(() => {
     const raw = Array.isArray(amount) ? amount[0] : amount;
-    const n = parseFloat(raw ?? "0");
-    return Number.isFinite(n) ? n : 0;
-  }, [amount]);
+    const n = parseFloat(raw ?? randomAmount);
+    return Number.isFinite(n) ? n : parseFloat(randomAmount);
+  }, [amount, randomAmount]);
 
   // layout: 2 blocos
   const LEFT_FLEX = 5; // Ações (botões)
@@ -45,7 +47,7 @@ export default function Checkout({
     }
   };
 
-  const goHome = () => navigation.goBack();
+  const goHome = () => router.back();
 
   useEffect(() => {
     intervalRef.current = setInterval(() => {
@@ -57,7 +59,7 @@ export default function Checkout({
             [
               {
                 text: "OK",
-                onPress: () => navigation.goBack(),
+                onPress: () => router.back(),
               },
             ]
           );
@@ -72,7 +74,7 @@ export default function Checkout({
         clearInterval(intervalRef.current);
       }
     };
-  }, [navigation]);
+  }, [router]);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -190,6 +192,13 @@ export default function Checkout({
             color="#16a34a"
             loading={processing === "pix"}
             onPress={() => onPay("pix")}
+          />
+
+<BigPayButton
+            label="Transferência"
+            icon="qr-code-outline"
+            color="#d946ef"
+            onPress={() => router.push('/tef')}
           />
 
           <View

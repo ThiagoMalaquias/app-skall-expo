@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "SkallExpo",
-    "slug": "SkallExpo",
+    "name": "App Skall Expo",
+    "slug": "app-pdv",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.payevo.SkallExpo"
+      "bundleIdentifier": "com.appskallexpo.br"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +22,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.payevo.SkallExpo"
+      "package": "com.appskallexpo.br"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -30,6 +30,13 @@
     "plugins": [
       "expo-router",
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "860b970e-633d-4c2a-886d-08b721e06543"
+      }
+    },
+    "owner": "thiago-malaquias"
   }
 }
